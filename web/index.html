@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>volfit — snapshot vol fit</title>
+  </head>
+  <body>
+    <header>
+      <h1>volfit</h1>
+      <span class="sub">snapshot forward · discount · implied vols · smile calibration</span>
+    </header>
+
+    <form id="fit-form" autocomplete="off">
+      <label>Root
+        <select id="root" name="root" required>
+          <option selected>DEMO</option>
+          <option>ACME</option>
+          <option>XMPL</option>
+          <option value="__other__">Other…</option>
+        </select>
+      </label>
+      <label id="root-other-label" hidden>Root (search)
+        <input id="root-other" list="all-roots" placeholder="type a root"
+               autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" />
+        <datalist id="all-roots"></datalist>
+      </label>
+      <label>Date
+        <input id="date" name="date" type="date" required />
+      </label>
+      <label>Expiration
+        <select id="exp" name="exp" required>
+          <option value="" disabled selected>pick a root and date…</option>
+        </select>
+      </label>
+      <label>Time (ET)
+        <input id="time" name="time" type="time" value="14:15" required />
+      </label>
+      <label class="chk">
+        <input id="calibrate" name="calibrate" type="checkbox" checked /> Calibrate
+      </label>
+      <button id="submit" type="submit">Fit</button>
+    </form>
+
+    <div id="status" class="status"></div>
+    <div id="summary" class="summary"></div>
+
+    <section id="charts" hidden>
+      <div id="chart-dfwd" class="chart"></div>
+      <div id="chart-vols" class="chart"></div>
+      <div id="chart-diffs" class="chart"></div>
+    </section>
+
+    <details id="table-wrap" hidden>
+      <summary>Strike quotes</summary>
+      <label class="chk table-toggle">
+        <input id="full-range" name="full-range" type="checkbox" /> Show all strikes
+      </label>
+      <div id="table" class="table-scroll"></div>
+    </details>
+
+    <section id="history" hidden>
+      <div class="history-head">
+        <h2>Recent calibrations</h2>
+        <button id="history-clear" type="button" class="ghost">Clear</button>
+      </div>
+      <p class="hint">Click a row to reuse its inputs.</p>
+      <div id="history-table" class="table-scroll"></div>
+    </section>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

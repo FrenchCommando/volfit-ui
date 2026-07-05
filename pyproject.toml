@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "volfit-ui"
+version = "1.0.0"
+description = "Engine-agnostic vol-fit service skeleton: FastAPI transport + Plotly web UI + demo engine"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+dependencies = ["fastapi", "uvicorn", "pydantic"]
+
+[project.optional-dependencies]
+test = ["pytest", "httpx"]
+
+[tool.setuptools]
+packages = ["volfit_ui"]
+
+[tool.setuptools.package-data]
+volfit_ui = ["demo_fixture.json"]
